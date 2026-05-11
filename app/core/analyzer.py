@@ -142,7 +142,9 @@ class Analyzer:
         ))
 
         # --- Levels + SL/TP heuristics ---
-        spot = float(primary_df["close"].iloc[-1])
+        # Indicators stay on the primary TF, but the displayed/entry spot should
+        # come from the freshest lower-timeframe candle available.
+        spot = _latest_spot_price(candles_by_tf, primary_df)
         klev = compute_key_levels(primary_df)
         atr = groups["volatility"].details.get("atr") or (spot * 0.005)
         atr_pct = groups["volatility"].details.get("atr_percentile")
@@ -308,3 +310,11 @@ def _classify_trade_type(*, dte: int, iv_rank: Optional[float], mtfs: float, is_
     if iv_rank is not None and iv_rank > 65:
         return TradeType.HEDGED
     return TradeType.SWING_OPTIONS
+
+
+def _latest_spot_price(candles_by_tf: Dict[str, pd.DataFrame], fallback_df: pd.DataFrame) -> float:
+    for tf in ("1m", "5m", "15m", "1h", "1d"):
+        df = candles_by_tf.get(tf)
+        if df is not None and not df.empty and "close" in df:
+            return float(df["close"].iloc[-1])
+    return float(fallback_df["close"].iloc[-1])

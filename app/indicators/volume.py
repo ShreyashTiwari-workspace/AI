@@ -20,7 +20,7 @@ def compute_volume_group(df: pd.DataFrame) -> GroupResult:
     high, low = df["high"], df["low"]
     volume = df.get("volume")
     if volume is None or volume.sum() == 0:
-        return GroupResult(group="volume", score=0.0, state="UNKNOWN", confidence=0.2,
+        return GroupResult(group="volume", score=0.0, state="NOT_AVAILABLE", confidence=0.0,
                            details={"reason": "no_volume"})
 
     details: dict = {}

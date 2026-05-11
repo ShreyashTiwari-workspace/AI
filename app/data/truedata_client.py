@@ -34,6 +34,7 @@ from app.data.symbols import (
     truedata_to_internal_symbol,
     truedata_ws_symbol,
 )
+from app.data.strike_debug import log_nifty_strike_debug
 from app.utils.clock import ist
 from app.utils.logging import get_logger
 
@@ -258,7 +259,7 @@ class TrueDataClient:
                   else datetime.fromtimestamp(float(ts_raw), tz=ist))
             if ts.tzinfo is None:
                 ts = ist.localize(ts)
-            return Tick(
+            tick = Tick(
                 ts         = ts,
                 instrument = sym_name,
                 price      = _f(t[_IDX_LTP])  or 0.0,
@@ -270,6 +271,8 @@ class TrueDataClient:
                 low        = _f(t[_IDX_LOW])  if len(t) > _IDX_LOW  else None,
                 oi         = int(_f(t[_IDX_OI]) or 0) if len(t) > _IDX_OI else None,
             )
+            log_nifty_strike_debug(tick.instrument, ltp=tick.price)
+            return tick
         except Exception:
             log.exception("truedata_tick_parse_failed", tick=t)
             return None

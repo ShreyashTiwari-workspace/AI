@@ -17,6 +17,7 @@ def test_india_vix_aliases_are_canonicalized() -> None:
 
 def test_nifty_symbols_are_split_by_api_surface() -> None:
     assert canonicalize_instrument("NIFTY-I") == "NIFTY"
-    assert truedata_ws_symbol("NIFTY") == "NIFTY-I"
-    assert truedata_historical_symbol("NIFTY") == "NIFTY-I"
+    assert canonicalize_instrument("NIFTY 50") == "NIFTY"
+    assert truedata_ws_symbol("NIFTY") == "NIFTY 50"
+    assert truedata_historical_symbol("NIFTY") == "NIFTY 50"
     assert truedata_options_chain_symbol("NIFTY-I") == "NIFTY"

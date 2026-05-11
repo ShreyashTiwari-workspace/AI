@@ -19,7 +19,7 @@ def options_score(
 ) -> tuple[float, dict]:
     """Return (score [-100,+100], details)."""
     if chain is None:
-        return 0.0, {"reason": "no_chain"}
+        return 0.0, {"reason": "no_chain", "iv_rank": iv_rank, "direction_hint": direction_hint}
 
     details: dict = {}
     score = 0.0
@@ -49,7 +49,7 @@ def options_score(
         elif direction_hint > 0 and iv_rank > 75:
             score -= 15      # buying extremely expensive premium is a red flag
         elif direction_hint < 0 and iv_rank > 65:
-            score += 10      # selling overpriced premium on bearish bias is favorable
+            score -= 10      # expensive premium can support bearish credit structures
         weight_total += 15
 
     # --- Max-Pain gravity near expiry ---

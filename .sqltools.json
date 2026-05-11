@@ -1,0 +1,14 @@
+{
+  "connections": [
+    {
+      "name": "Option-Bot",
+      "driver": "PostgreSQL",
+      "host": "localhost",
+      "port": 5433,
+      "database": "copilot",
+      "username": "copilot",
+      "password": "copilot",
+      "askForPassword": false
+    }
+  ]
+}

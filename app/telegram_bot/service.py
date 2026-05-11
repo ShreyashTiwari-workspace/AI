@@ -45,6 +45,7 @@ class TelegramService:
 
     def _load_candles(self, instrument: str) -> dict[str, pd.DataFrame]:
         return {
+            "1m":  MarketDataRepo.recent(instrument, "1m",  500),
             "5m":  MarketDataRepo.recent(instrument, "5m",  500),
             "15m": MarketDataRepo.recent(instrument, "15m", 500),
             "1h":  MarketDataRepo.recent(instrument, "1h",  500),

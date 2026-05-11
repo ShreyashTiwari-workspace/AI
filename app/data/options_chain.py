@@ -14,6 +14,7 @@ import httpx
 from app.config.settings import settings
 from app.data.cache import cache, k_options_chain
 from app.data.symbols import canonicalize_instrument, truedata_options_chain_symbol
+from app.data.strike_debug import log_nifty_strike_debug
 from app.utils.clock import now_ist
 from app.utils.expiry import expiry_candidates
 from app.utils.logging import get_logger
@@ -76,7 +77,7 @@ class OptionsChainService:
         instrument = canonicalize_instrument(instrument)
         requested_expiry = expiry
         candidate_expiries = _dedupe_expiries(
-            [requested_expiry] if requested_expiry else []
+            ([requested_expiry] if requested_expiry else [])
             + expiry_candidates(instrument, start=now_ist().date(), count=4)
         )
 
@@ -165,7 +166,7 @@ def _parse_truedata(instrument: str, expiry: date, data: dict) -> Optional[Optio
             leg = r.get(side_key) or {}
             if not leg:
                 continue
-            quotes.append(OptionQuote(
+            quote = OptionQuote(
                 strike=strike,
                 option_type=side,
                 ltp=_f(leg.get("lastPrice") or leg.get("ltp")),
@@ -179,7 +180,14 @@ def _parse_truedata(instrument: str, expiry: date, data: dict) -> Optional[Optio
                 vega=_f(leg.get("vega")),
                 bid=_f(leg.get("bidPrice") or leg.get("bid")),
                 ask=_f(leg.get("askPrice") or leg.get("ask")),
-            ))
+            )
+            log_nifty_strike_debug(
+                instrument,
+                strike=quote.strike,
+                option_type=quote.option_type,
+                ltp=quote.ltp,
+            )
+            quotes.append(quote)
     return OptionsChain(instrument=instrument, expiry=expiry, spot=spot,
                         ts=now_ist(), quotes=quotes)
 

@@ -17,9 +17,10 @@ class TrueDataSymbolSpec:
 _SPECS: dict[str, TrueDataSymbolSpec] = {
     "NIFTY": TrueDataSymbolSpec(
         internal="NIFTY",
-        websocket="NIFTY-I",
-        historical="NIFTY-I",
+        websocket="NIFTY 50",
+        historical="NIFTY 50",
         options_chain="NIFTY",
+        aliases=("NIFTY-I",),
     ),
     "BANKNIFTY": TrueDataSymbolSpec(
         internal="BANKNIFTY",

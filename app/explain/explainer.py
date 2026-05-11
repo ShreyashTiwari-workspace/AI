@@ -67,8 +67,10 @@ Format (≤1800 chars, plain text + emojis — this is a Telegram message):
 (One paragraph: conviction label (HIGH/MODERATE/LOW), concrete call to action, disclaimer suffix.)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+For NO TRADE, do not print ENTRY, STOP LOSS, TARGET, POSITION SIZE, or MAX LOSS placeholders.
+Instead add one concise line: "NO TRADE REASON: FCS below confirmation threshold / risk block / unclear trend."
 Always close with: "This is decision support — all trades carry risk."
-If direction is NO TRADE: skip Section 3 trade plan lines after DIRECTION; fill with "—".
+If direction is NO TRADE: skip all trade ticket fields after DIRECTION. Never fill with "—".
 """
 
 
